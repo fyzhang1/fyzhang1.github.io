@@ -3,7 +3,7 @@ name: Fuyao Zhang
 navLabel: Fuyao Zhang
 portrait: ./assets/1.png
 roles:
-  - PhD Student, Nanyang Technological University
+  - PhD Student, Midori Lab@NTU
   - College of Computing and Data Science
 emails:
   - hi.fyzhang[at]gmail[dot]com

@@ -6,9 +6,8 @@
     <title>Fuyao Zhang</title>
     <meta
       name="description"
-      content="Fuyao Zhang is a PhD student at Nanyang Technological University. Research in agentic AI, multimodal learning, and trustworthy AI."
+      content="Fuyao Zhang is a PhD student at Nanyang Technological University studying generalist agents across computer use and robot use."
     />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
       rel="stylesheet"
       href="https://cdnjs.cloudflare.com/ajax/libs/twitter-bootstrap/4.6.2/css/bootstrap.min.css"
@@ -17,12 +16,8 @@
       rel="stylesheet"
       href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css"
     />
-    <link
-      rel="stylesheet"
-      href="https://fonts.googleapis.com/css2?family=Lato:ital,wght@0,400;0,700;1,400;1,700&display=swap"
-    />
     <link rel="icon" type="image/svg+xml" href="./assets/site-icon.svg" />
-    <link rel="stylesheet" href="./styles.css?v=20261020-video-fit" />
+    <link rel="stylesheet" href="./styles.css?v=20261125-education-logos" />
   </head>
   <body>
     <a id="home"></a>
@@ -37,18 +32,19 @@
         </div>
       </header>
 
-      <div id="header" class="profile-intro">
+      <section id="header" class="profile-intro" aria-labelledby="header-text-name">
+        <div class="profile-landscape" aria-hidden="true"></div>
         <div class="container profile-grid">
           <div class="profile-copy">
-            <p class="profile-kicker">Academic homepage</p>
-            <div class="profile-name"><h1 id="header-text-name">Fuyao Zhang</h1><span class="native-name" lang="zh">张富尧</span></div>
+            <div class="profile-name"><h1 id="header-text-name">Fuyao Zhang</h1><span class="native-name" lang="zh">(张富尧)</span></div>
             <div id="header-roles"></div>
-            <div id="header-emails" class="header-text-email"></div>
+            <p class="profile-summary">My research focuses on <strong>generalist agents</strong>, particularly <strong>computer-use agents</strong> in digital environments and <strong>robot-use agents</strong> in the physical world.</p>
             <div id="header-links"></div>
+            <div id="header-emails" class="header-text-email"></div>
           </div>
           <div class="portrait-frame"><img id="portrait" src="./assets/1.png" alt="Fuyao Zhang portrait" width="639" height="639"></div>
         </div>
-      </div>
+      </section>
 
       <div class="container">
         <section class="container lead">
@@ -90,50 +86,30 @@
             <div id="honors-content" class="markdown-content loading-copy">Loading content...</div>
           </div>
 
-          <div class="vspace-top section-copy content-column">
-            <a id="experience"></a>
-            <h1>Experience</h1>
-            <div class="experience-list">
-              <div class="experience-item">
-                <div class="experience-logo-wrap">
-                  <img class="experience-logo" src="./assets/ntu-crest.png" alt="Nanyang Technological University logo" />
+          <section class="vspace-top section-copy content-column" id="education" aria-labelledby="education-title">
+            <span id="experience"></span>
+            <h1 id="education-title">Education</h1>
+            <ul class="education-list">
+              <li class="education-row">
+                <div class="education-logo"><img class="education-wordmark" src="./assets/ntu-logo.png" alt="" loading="lazy" /></div>
+                <div class="education-details">
+                  <h2><a href="https://www.ntu.edu.sg/">Nanyang Technological University</a></h2>
+                  <p>College of Computing and Data Science</p>
+                  <p>PhD Student at Midori Lab@NTU</p>
                 </div>
-                <div class="experience-copy">
-                  <div class="experience-school">Nanyang Technological University</div>
-                  <div class="experience-time">2025 - Now</div>
-                  <div class="experience-desc">
-                    Ph.D. Student at College of Computing and Data Science.
-                  </div>
+                <div class="education-period"><time datetime="2025">2025</time> – Present</div>
+              </li>
+              <li class="education-row">
+                <div class="education-logo"><img class="education-xidian-wordmark" src="./assets/xidian-wordmark.jpg" alt="" loading="lazy" /></div>
+                <div class="education-details">
+                  <h2><a href="https://www.xidian.edu.cn/">Xidian University</a></h2>
+                  <p>School of Telecommunications Engineering</p>
+                  <p>B.Eng. in Communication Engineering</p>
                 </div>
-              </div>
-
-              <div class="experience-item">
-                <div class="experience-logo-wrap">
-                  <img class="experience-logo" src="./assets/heriot-watt-crest.png" alt="Heriot-Watt University logo" />
-                </div>
-                <div class="experience-copy">
-                  <div class="experience-school">Heriot-Watt University</div>
-                  <div class="experience-time">2024 - 2025</div>
-                  <div class="experience-desc">
-                    Undergraduate exchange student.
-                  </div>
-                </div>
-              </div>
-
-              <div class="experience-item">
-                <div class="experience-logo-wrap">
-                  <img class="experience-logo" src="./assets/xidian-logo.png" alt="Xidian University logo" />
-                </div>
-                <div class="experience-copy">
-                  <div class="experience-school">Xidian University</div>
-                  <div class="experience-time">2021 - 2025</div>
-                  <div class="experience-desc">
-                    B.Eng. at School of Telecommunications Engineering.
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
+                <div class="education-period"><time datetime="2021">2021</time> – <time datetime="2025">2025</time></div>
+              </li>
+            </ul>
+          </section>
 
           <div class="vspace-top footer-note">
             <span id="last-updated"></span> <a href="#home">Back to Top</a>
@@ -143,6 +119,6 @@
     </div>
 
     <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
-    <script src="./script.js?v=20261020-focusgui-video" type="module"></script>
+    <script src="./script.js?v=20261124-restore" type="module"></script>
   </body>
 </html>

@@ -5,7 +5,7 @@ const groupPath = "./content/group.md";
 const publicationsPath = "./content/publications.md";
 const projectsPath = "./content/projects.md";
 const honorsPath = "./content/honors.md";
-const contentVersion = "20260809-synchain";
+const contentVersion = "20261123-live-sync";
 
 async function fetchText(path) {
   const separator = path.includes("?") ? "&" : "?";
@@ -174,7 +174,12 @@ function renderProfile(profile) {
 
   const roles = document.querySelector("#header-roles");
   roles.innerHTML = profile.roles
-    .map((role) => `<div class="header-text-desc">${role}</div>`)
+    .map((role, index) => {
+      const separator = index === 0 ? role.indexOf(", ") : -1;
+      const label = separator < 0 ? (index === 0 ? "" : "School") : role.slice(0, separator);
+      const affiliation = separator < 0 ? role : role.slice(separator + 2);
+      return `<div class="header-text-desc">${label ? `<span class="profile-role-label">${label}</span>` : ""}${affiliation}</div>`;
+    })
     .join("");
 
   const emails = document.querySelector("#header-emails");
