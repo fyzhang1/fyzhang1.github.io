@@ -5,7 +5,7 @@ const groupPath = "./content/group.md";
 const publicationsPath = "./content/publications.md";
 const projectsPath = "./content/projects.md";
 const honorsPath = "./content/honors.md";
-const contentVersion = "20261123-live-sync";
+const contentVersion = "20261126-publication-groups";
 
 async function fetchText(path) {
   const separator = path.includes("?") ? "&" : "?";
@@ -260,6 +260,7 @@ function parsePublications(markdown) {
 
       return {
         title,
+        category: meta.category || "",
         type: meta.type || "",
         venue: meta.venue || "",
         authors: meta.authors || "",
@@ -300,47 +301,75 @@ function renderPublicationIntro(intro, subtitle) {
   element.innerHTML = parts.join("<br>");
 }
 
+const publicationCategories = [
+  { id: "computer-use", title: "Computer-Use Agents", context: "Digital World" },
+  { id: "safety-deployment", title: "AI Safety & Deployment" }
+];
+
 function renderPublications(entries) {
   const container = document.querySelector("#publications-list");
-  container.innerHTML = entries
-    .map((entry) => {
-      const media = extractMarkdownImage(entry.media);
-      const isVideo = media && /\.(mp4|webm)(?:[?#]|$)/i.test(media.src);
-      const mediaHtml = isVideo
-        ? `<video class="img-fluid paper-video" src="${media.src}" poster="${media.src.replace(/\.(mp4|webm)(?:[?#].*)?$/i, "-poster.jpg")}" aria-label="${media.alt}" autoplay muted loop playsinline controls preload="metadata"></video>`
-        : media
-          ? `<img src="${media.src}" alt="${media.alt}" class="img-fluid paper-image">`
-          : '<img src="./assets/publication-placeholder.svg" alt="Publication preview" class="img-fluid paper-image">';
+  const groups = publicationCategories.map(category => ({
+    ...category,
+    entries: entries.filter(entry => entry.category === category.id)
+  })).filter(group => group.entries.length);
+  const ungrouped = entries.filter(entry => !publicationCategories.some(category => category.id === entry.category));
+  if (!groups.length) {
+    container.innerHTML = entries.map(renderPublicationRow).join("");
+    return;
+  }
+  if (ungrouped.length) {
+    groups.push({ id: "other", title: "Other Papers", entries: ungrouped });
+  }
 
-      const linkHtml = publicationIconLinks(entry)
-        .map((link) => {
-          if (!link.url) return `<span class="publication-link-icon" aria-disabled="true" aria-label="${link.label} coming soon" title="${link.label} coming soon">${publicationLinkIcon(link.kind)}</span>`;
-          return `<a class="publication-link-icon" href="${link.url}" aria-label="${link.label}" title="${link.label}">${publicationLinkIcon(link.kind)}</a>`;
-        })
-        .join("");
-      const noteHtml = linkHtml ? `<div class="publication-links">${linkHtml}</div>` : "";
-      const summaryHtml = entry.description
-        ? `<div class="paper-summary">${marked.parseInline(entry.description)}</div>`
-        : "";
+  const navigation = groups.map(group => `<a href="#papers-${group.id}">${group.title}</a>`).join("");
+  const sections = groups.map(group => `
+    <section class="publication-group" id="papers-${group.id}" aria-labelledby="papers-${group.id}-title">
+      <div class="publication-group-heading">
+        <h2 id="papers-${group.id}-title">${group.title}</h2>
+        ${group.context ? `<span class="publication-group-context">${group.context}</span>` : ""}
+      </div>
+      ${group.entries.map(renderPublicationRow).join("")}
+    </section>
+  `).join("");
+  container.innerHTML = `<nav class="publication-group-nav" aria-label="Paper categories">${navigation}</nav>${sections}`;
+}
 
-      return `
-        <div class="row publication-row">
-          <div class="col-sm-4 publication-media">
-            ${mediaHtml}
-          </div>
-          <div class="col-sm-8 publication-copy">
-            <div class="paper-title">${entry.title}</div>
-            <div class="paper-author">${marked.parseInline(entry.authors)}</div>
-            ${summaryHtml}
-            <div class="publication-meta-row">
-              <div class="paper-desc">${marked.parseInline(entry.venue)}</div>
-              ${noteHtml}
-            </div>
-          </div>
-        </div>
-      `;
+function renderPublicationRow(entry) {
+  const media = extractMarkdownImage(entry.media);
+  const isVideo = media && /\.(mp4|webm)(?:[?#]|$)/i.test(media.src);
+  const mediaHtml = isVideo
+    ? `<video class="img-fluid paper-video" src="${media.src}" poster="${media.src.replace(/\.(mp4|webm)(?:[?#].*)?$/i, "-poster.jpg")}" aria-label="${media.alt}" autoplay muted loop playsinline controls preload="metadata"></video>`
+    : media
+      ? `<img src="${media.src}" alt="${media.alt}" class="img-fluid paper-image">`
+      : '<img src="./assets/publication-placeholder.svg" alt="Publication preview" class="img-fluid paper-image">';
+
+  const linkHtml = publicationIconLinks(entry)
+    .map((link) => {
+      if (!link.url) return `<span class="publication-link-icon" aria-disabled="true" aria-label="${link.label} coming soon" title="${link.label} coming soon">${publicationLinkIcon(link.kind)}</span>`;
+      return `<a class="publication-link-icon" href="${link.url}" aria-label="${link.label}" title="${link.label}">${publicationLinkIcon(link.kind)}</a>`;
     })
     .join("");
+  const noteHtml = linkHtml ? `<div class="publication-links">${linkHtml}</div>` : "";
+  const summaryHtml = entry.description
+    ? `<div class="paper-summary">${marked.parseInline(entry.description)}</div>`
+    : "";
+
+  return `
+    <div class="row publication-row">
+      <div class="col-sm-4 publication-media">
+        ${mediaHtml}
+      </div>
+      <div class="col-sm-8 publication-copy">
+        <div class="paper-title">${entry.title}</div>
+        <div class="paper-author">${marked.parseInline(entry.authors)}</div>
+        ${summaryHtml}
+        <div class="publication-meta-row">
+          <div class="paper-desc">${marked.parseInline(entry.venue)}</div>
+          ${noteHtml}
+        </div>
+      </div>
+    </div>
+  `;
 }
 
 function projectIconForLabel(label) {
@@ -422,7 +451,7 @@ function setupWorkTabs() {
   activateTab("papers");
 }
 
-function groupMarkdownToResearchList(markdown) {
+function renderNews(markdown) {
   const lines = markdown.split("\n");
   const entries = [];
   const trailing = [];
@@ -460,18 +489,26 @@ function groupMarkdownToResearchList(markdown) {
     entries.push(current);
   }
 
-  const listHtml = entries
-    .map((entry) => {
-      const [title, ...meta] = entry;
-      const metaLines = meta
-        .map((line) => `<div class="meta-line">${marked.parseInline(line)}</div>`)
-        .join("");
-      return `<li><div>${marked.parseInline(title)}</div>${metaLines}</li>`;
-    })
-    .join("");
+  const rows = entries.map(([title, ...meta]) => {
+    const match = title.match(/^(.*?)\s*(\d{4})[.-](0[1-9]|1[0-2])\s*:\s*(.*)$/);
+    const date = match ? `<time class="news-date" datetime="${match[2]}-${match[3]}">${match[3]}/${match[2]}</time>` : "";
+    const message = match ? [match[1].trim(), match[4]].filter(Boolean).join(" ") : title;
+    const details = meta.map(line => `<div class="news-meta">${marked.parseInline(line)}</div>`).join("");
+    return `<li class="news-item">${date}<div class="news-content">${marked.parseInline(message)}${details}</div></li>`;
+  });
 
+  const recent = document.querySelector("#group-content");
+  recent.classList.remove("loading-copy");
   const trailingHtml = trailing.length ? marked.parse(trailing.join("\n")) : "";
-  return `<ul class="research-list">${listHtml}</ul>${trailingHtml}`;
+  recent.innerHTML = `<ul class="news-list">${rows.slice(0, 3).join("")}</ul>${trailingHtml}`;
+
+  if (rows.length > 3) {
+    const dialog = document.querySelector("#news-dialog");
+    const button = document.querySelector("#news-more");
+    document.querySelector("#news-dialog-body").innerHTML = `<ul class="news-list">${rows.join("")}</ul>`;
+    button.addEventListener("click", () => dialog.showModal());
+    button.hidden = false;
+  }
 }
 
 async function init() {
@@ -491,23 +528,7 @@ async function init() {
     const aboutData = splitFrontmatter(aboutRaw);
     renderMarkdown("#about-content", aboutData.body);
 
-    const groupElement = document.querySelector("#group-content");
-    groupElement.classList.remove("loading-copy");
-    groupElement.innerHTML = groupMarkdownToResearchList(groupRaw);
-    const newsList = groupElement.querySelector('.research-list');
-    const earlierNews = [...newsList.children].slice(4);
-    if (earlierNews.length) {
-      const archive = document.createElement('details');
-      archive.className = 'news-archive';
-      const summary = document.createElement('summary');
-      summary.textContent = 'Earlier news';
-      const archiveList = document.createElement('ul');
-      archiveList.className = 'research-list';
-      earlierNews.forEach(item => archiveList.append(item));
-      archive.append(summary, archiveList);
-      groupElement.append(archive);
-    }
-
+    renderNews(groupRaw);
 
     const publicationData = parsePublications(publicationsRaw);
     const projectData = parsePublications(projectsRaw);

@@ -17,7 +17,7 @@
       href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css"
     />
     <link rel="icon" type="image/svg+xml" href="./assets/site-icon.svg" />
-    <link rel="stylesheet" href="./styles.css?v=20261125-education-logos" />
+    <link rel="stylesheet" href="./styles.css?v=20261126-education-location" />
   </head>
   <body>
     <a id="home"></a>
@@ -54,10 +54,22 @@
             <div id="about-note" class="important-note"></div>
           </div>
 
-          <div class="vspace-top section-copy content-column news-section" id="news">
-            <h1>News</h1>
+          <section class="vspace-top section-copy content-column news-section" id="news" aria-labelledby="news-title">
+            <div class="news-heading">
+              <h1 id="news-title">News</h1>
+              <button type="button" class="news-more" id="news-more" aria-haspopup="dialog" aria-controls="news-dialog" hidden>All news <span aria-hidden="true">↗</span></button>
+            </div>
             <div id="group-content" class="markdown-content loading-copy">Loading content...</div>
-          </div>
+            <dialog class="news-dialog" id="news-dialog" aria-labelledby="news-dialog-title">
+              <div class="news-dialog-header">
+                <h2 id="news-dialog-title">All news</h2>
+                <form method="dialog">
+                  <button type="submit" class="news-dialog-close" aria-label="Close news" autofocus>×</button>
+                </form>
+              </div>
+              <div class="news-dialog-body" id="news-dialog-body"></div>
+            </dialog>
+          </section>
 
           <div class="vspace-top content-column">
             <a id="publications"></a>
@@ -97,7 +109,10 @@
                   <p>College of Computing and Data Science</p>
                   <p>PhD Student at Midori Lab@NTU</p>
                 </div>
-                <div class="education-period"><time datetime="2025">2025</time> – Present</div>
+                <div class="education-period">
+                  <div><time datetime="2025">2025</time> – Present</div>
+                  <div class="education-location">Singapore</div>
+                </div>
               </li>
               <li class="education-row">
                 <div class="education-logo"><img class="education-xidian-wordmark" src="./assets/xidian-wordmark.jpg" alt="" loading="lazy" /></div>
@@ -106,7 +121,10 @@
                   <p>School of Telecommunications Engineering</p>
                   <p>B.Eng. in Communication Engineering</p>
                 </div>
-                <div class="education-period"><time datetime="2021">2021</time> – <time datetime="2025">2025</time></div>
+                <div class="education-period">
+                  <div><time datetime="2021">2021</time> – <time datetime="2025">2025</time></div>
+                  <div class="education-location">Xi’an, China</div>
+                </div>
               </li>
             </ul>
           </section>
@@ -119,6 +137,6 @@
     </div>
 
     <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
-    <script src="./script.js?v=20261124-restore" type="module"></script>
+    <script src="./script.js?v=20261126-news" type="module"></script>
   </body>
 </html>
