@@ -1,7 +1,7 @@
-**[AAAI 27] [Minimum-Sufficient Decoding for Hallucination Mitigation in Audio-Visual LLMs](https://openreview.net/forum?id=maKqkrMw7d)**  
+**[AAAI 27] Minimum-Sufficient Decoding for Hallucination Mitigation in Audio-Visual LLMs**  
 **<u>Fuyao Zhang</u>**, Wei Yang Bryan Lim
 
-**[AAAI 27] [MariBench: Benchmarking LLM Agents for Maritime Operational Judgment over Raw AIS Data](https://openreview.net/forum?id=S8dHMzUJQt)**  
+**[AAAI 27] MariBench: Benchmarking LLM Agents for Maritime Operational Judgment over Raw AIS Data**  
 He Lu, Zhiren Gong, **<u>Fuyao Zhang</u>**, Tianbing Xia, Yufan Huang, Wei Yang Bryan Lim, Ran Yan
 
 **[NDSS 27] VirusCascade: Hijacking Collaborative Reflection in LLM-Powered Recommender Agents**  
