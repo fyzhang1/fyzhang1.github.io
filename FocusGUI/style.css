@@ -582,7 +582,8 @@ h3.sub {
     margin: 2rem 0;
 }
 
-.fig img {
+.fig img,
+.fig video {
     display: block;
     width: 100%;
     height: auto;
@@ -1463,3 +1464,5 @@ select {font:inherit;color:var(--text-primary);background:var(--surface-1);borde
 @media(max-width:600px){.authors{gap:0;}.author-row{gap:0 12px;}.authors .author{font-size:.875rem;}}
 
 .hero-title {white-space:nowrap;font-size:clamp(1rem,4.8vw,2.45rem);}
+
+.fig video { aspect-ratio: 16 / 9; object-fit: contain; background: #000; }

@@ -6,7 +6,7 @@
 <meta name="description" content="FocusGUI: step-adaptive focused perception for omni-modal GUI agents.">
 <title>FocusGUI — Focused Omni-Modal GUI Agents</title>
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style.css?v=focusgui-in-tune">
 <script>try{const t=localStorage.getItem('focusgui-theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
 <script src="app.js" defer></script>
 </head>
@@ -31,7 +31,7 @@
 <div class="kpi"><div class="kpi-label">Consistent improvements</div><div class="kpi-value">24<span class="kpi-unit"> / 24</span></div><div class="kpi-delta">Best Type &amp; Exact Match</div><div class="kpi-sub">Backbone × evaluation category</div></div>
 <div class="kpi"><div class="kpi-label">Trainable parameters</div><div class="kpi-value">1.15–1.45<span class="kpi-unit">M</span></div><div class="kpi-delta">Frozen backbone</div><div class="kpi-sub">Action supervision alone</div></div>
 </div>
-<figure class="fig fig-teaser"><img src="assets/teaser.png" width="2200" height="1100" alt="FocusGUI pipeline: seven multimodal channels, step-adaptive prioritization, compact projection, and residual alignment to a frozen decoder."><figcaption><b>Focus on what matters, when it matters.</b> FocusGUI prioritizes multimodal evidence at each decision step and injects a compact residual into existing prompt embeddings. The complete observation and the backbone remain intact.</figcaption></figure>
+<figure class="fig fig-teaser"><video src="assets/focusgui-in-tune.mp4" poster="assets/focusgui-in-tune-poster.jpg" width="1920" height="1080" autoplay muted loop playsinline controls preload="metadata" aria-label="FocusGUI — In Tune With You project video"></video><figcaption><b>FocusGUI — In Tune With You.</b> A short introduction to focused perception for omni-modal GUI agents.</figcaption></figure>
 </div></header>
 <main>
 <section class="section" id="abstract"><div class="wrap wrap-narrow"><h2>Abstract</h2><div class="prose abstract"><p>Graphical User Interface (GUI) agents increasingly act over streaming omni-modal observations spanning screenshots, audio, video, interaction history, and device states. However, exposing this complete context uniformly at every step ignores that relevance is transient and sparse: the signal determining one action can become clutter at the next. Because executed actions feed back into the context, these errors compound into <b>Sequential Distraction</b>, driving the agent into irreversible trajectory drift. We formulate the underlying requirement as <b>Focused Perception</b>: a representation that is step-adaptive, action-sufficient, and non-intrusive. We realize this in <b>FocusGUI</b>, a lightweight adapter that dynamically prioritizes multimodal channels against a step-specific decision reference. Instead of uniformly processing all inputs, it compresses the most relevant evidence into a compact latent and subtly injects it into the frozen decoder’s embeddings, guiding the model’s attention without altering its native parameter space. FocusGUI trains from action supervision alone, requiring neither modality-relevance labels nor backbone fine-tuning. Across four omni-modal backbones, it raises overall Type Match by <b>+33.2</b> and Exact Match by <b>3.0×</b> over the frozen backbone on average, and Type Match by <b>+30.1</b> over the strongest existing enhancement method.</p></div></div></section>
