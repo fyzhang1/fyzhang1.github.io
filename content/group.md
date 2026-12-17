@@ -1,3 +1,5 @@
+- 🎉 2026.12: Two papers were accepted to **ICLR 2027**.
+
 - 🎉 2026.12: Two papers were accepted to **AAAI 2027**.
 
 - 🎉 2026.09: Two papers were accepted to **NeurIPS 2026**, including one **Spotlight**.

@@ -1,3 +1,6 @@
+**[ICLR 27] Focused Omni-Modal GUI Agents**  
+**<u>Fuyao Zhang</u>**, Wenwen He, Jiaming Zhang, Yurong Hao, Xuan Wang, Guowei Guan, Che Wang, Longtao Huang, Wei Yang Bryan Lim
+
 **[AAAI 27] Minimum-Sufficient Decoding for Hallucination Mitigation in Audio-Visual LLMs**  
 **<u>Fuyao Zhang</u>**, Wei Yang Bryan Lim
 

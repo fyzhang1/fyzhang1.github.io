@@ -5,6 +5,7 @@
 
 ## Focused Omni-Modal GUI Agents
 Category: computer-use
+Venue: ICLR 2027
 We introduce FocusGUI, a lightweight adapter that prioritizes multimodal evidence at each decision step to improve frozen omni-modal GUI agents.
 Authors: **<u>Fuyao Zhang</u>**, Wenwen He, Jiaming Zhang, Yurong Hao, Xuan Wang, Guowei Guan, Che Wang, Longtao Huang, Wei Yang Bryan Lim
 Media: ![FocusGUI — In Tune With You](./FocusGUI/assets/focusgui-in-tune.mp4)
